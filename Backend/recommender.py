@@ -34,7 +34,7 @@ def budget_match(user_budget, price):
         return 3
     return 0
 
-# score based on how popular the product is
+# if the user wants popular trainers output all trainers that are currently popular
 def popularity_match(wants_popular, quantity):
     try:
         quantity = float(quantity)
