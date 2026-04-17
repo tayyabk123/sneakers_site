@@ -1,20 +1,13 @@
 import pandas as pd
 
 # load the dataset
-df = pd.read_csv("data/sneakers.csv")
+df = pd.read_csv("data/streetwear.csv")
 
 # makes the column names easier to work with by converting to lowercase
 df.columns = [col.strip().lower() for col in df.columns]
 
 # Print columns to check them
 print("Dataset columns:", df.columns.tolist())
-
-# filter so its only sneakers
-if "product type" in df.columns:
-    print("product types before filtering:", df["product type"].astype(str).unique())
-    df["product type"] = df["product type"].astype(str).str.strip().str.lower()
-    df = df[df["product type"] == "sneakers"]
-    print("Rows after sneaker filter:", len(df))
 
 # fill in the missing values
 for col in df.columns:
@@ -34,22 +27,16 @@ def budget_match(user_budget, price):
         return 3
     return 0
 
-# if the user wants popular trainers output all trainers that are currently popular
-def popularity_match(wants_popular, quantity):
-    try:
-        quantity = float(quantity)
-    except:
-        quantity = 0
+# output depends on product chosen by user
+def product_type_match(user_product_type, product_type):
+    if str(user_product_type).lower() == str(product_type).lower():
+        return 3
+    return 0
 
-    if wants_popular == "yes":
-        if quantity >= 5:
-            return 3
-        elif quantity >= 2:
-            return 2
-        else:
-            return 1
-    else:
-        return 1
+def category_match(user_category, product_category):
+    if str(user_category).lower() == str(product_category).lower():
+        return 3
+    return 0
 
 # score each row on how well it matches users preference
 def calculate_score(row, preferences):
@@ -70,13 +57,13 @@ def calculate_score(row, preferences):
             score += 2
 
     # match popularity
-    if "quantity" in row:
-        score += popularity_match(preferences["popular"], row["quantity"])
+    if "category" in row:
+        score += category_match(preferences["category"], row["category"])
 
     return score
 
 # main function to recommend trainers based on user preferences
-def recommend_trainers(preferences, top_n=3):
+def recommend_products(preferences, top_n=3):
     working_df = df.copy()
 
     print("Rows before scoring:", len(working_df))
@@ -96,7 +83,8 @@ def recommend_trainers(preferences, top_n=3):
 
     for _, row in results.iterrows():
         output.append({
-            "product": row.get("product name", "Unknown Trainer"),
+            "product": row.get("product type", "Unknown Product"),
+            "product_type": row.get("product type", ""),
             "brand": row.get("brand", ""),
             "gender": row.get("gender", ""),
             "price": row.get("unit price ($)", ""),

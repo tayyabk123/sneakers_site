@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from recommender import recommend_trainers
+from recommender import recommend_products
 
 # create Flask app
 app = Flask(__name__)
@@ -11,14 +11,14 @@ CORS(app)
 # simple route to check if backend running
 @app.route('/')
 def home():
-    return "Tayyabs Sneaker recommender backend is working"
+    return "Tayyabs streetwear recommender backend is working"
 
 # route that handles reccomendation logic
 @app.route("/recommend", methods=["POST"])
 def recommend():
     data = request.get_json()
 
-    results = recommend_trainers(data)
+    results = recommend_products(data)
 
     return jsonify(results)
 
