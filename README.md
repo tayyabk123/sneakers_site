@@ -1,1 +1,1 @@
-Project for dissertation, a sneaker reccomendation site
+Project for dissertation, a Streetwear reccomendation site
