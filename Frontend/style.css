@@ -131,3 +131,67 @@ button:hover {
     background: #0059ff;
     color: #ffffff;
 }
+
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 50px;
+    background: #121826;
+    border-radius: 16px;
+    border: 1px solid #151c25;
+}
+
+p {
+    color: #8B92AC;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #1f2937;
+    background-color: #0B0F1A;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    margin-bottom: 20px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00E5FF;
+}
+
+input::placeholder {
+    color: #b5c5ff;
+}
+
+.back-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    padding: 15px 20px;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: rgba(0, 229, 255, 0.151);
+    color: #00E5FF;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.back-button:hover {
+    background: rgba(0, 229, 255, 0.5);
+}
