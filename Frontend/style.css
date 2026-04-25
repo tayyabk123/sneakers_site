@@ -195,3 +195,36 @@ input::placeholder {
 .back-button:hover {
     background: rgba(0, 229, 255, 0.5);
 }
+
+.subtitle {
+    margin-bottom: 40px;
+    color: #8B92AC;
+    line-height: 1.6;
+}
+
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #1f2937;
+    background-color: #0B0F1A;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    margin-bottom: 20px;
+}
+
+select:focus {
+    outline: none;
+    border-color: #00E5FF;
+}
+
+.hidden {
+    display: none;
+}
+
+.error {
+    color: #ff0000;
+    font-weight: 600;
+    padding: 12px;
+}

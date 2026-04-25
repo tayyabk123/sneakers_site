@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Streetwear Recommendation Site</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+       <nav class="navbar">
+            <div class="logo">
+                <img src="tshirt.png" alt="T-shirt icon">
+                <span>Streetwear Recommender</span>
+                <div class="shirt-attribution"><a href="https://www.flaticon.com/free-icons/garment" title="garment icons">Icons by Freepik</a></div>
+            </div>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="recommender.html" class="active">Recommender</a>
+                <a href="about.html" >About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+        </nav>
+
+        <div class="page">
+            <div class="container">
+                <h1>Streetwear Recommender</h1>
+                <p class="subtitle">Answer a few questions to get personalised recommendations.</p>
+
+                <form id="recommendation-form">
+                    <label for="brand">Brand</label>
+                    <select id="brand" name="brand">
+                        <option value="Nike">Nike</option>
+                        <option value="Adidas">Adidas</option>
+                        <option value="Puma">Puma</option>
+                        <option value="Off-White">Off-White</option>
+                        <option value="Essentials">Essentials</option>
+                        <option value="Supreme">Supreme</option>
+                    </select>
+
+                    <label for="budget">Budget</label>
+                    <select id="budget" name="budget">
+                        <option value="under_100">Under £100</option>
+                        <option value="100_200">£100 - £200</option>
+                        <option value="200_plus">Over £200</option>
+                    </select>
+
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="Women">Women</option>
+                        <option value="Men">Men</option>
+                        <option value="Unisex">Unisex</option>
+                    </select>
+
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="Limited Edition">Limited Edition</option>
+                        <option value="Casual">Casual</option>
+                        <option value="Streetwear">Streetwear</option>
+                        <option value="Sportswear">Sportswear</option>
+                    </select>
+
+                    <button type="submit">Get Recommendations</button>
+                </form>
+
+                <p id="loading" class="hidden">Loading recommendations...</p>
+                <p id="error" class="error hidden"></p>
+            </div>
+        </div>
+
+        
+    </body>
+</html>
