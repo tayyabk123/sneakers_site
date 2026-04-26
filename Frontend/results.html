@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Recommended Streetwear</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+       <nav class="navbar">
+            <div class="logo">
+                <img src="tshirt.png" alt="T-shirt icon">
+                <span>Streetwear Recommender</span>
+                <div class="shirt-attribution"><a href="https://www.flaticon.com/free-icons/garment" title="garment icons">Icons by Freepik</a></div>
+            </div>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="recommender.html">Recommender</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+        </nav>
+        <div class="page">
+            <div class="container">
+                <h1>Recommended Streetwear</h1>
+
+                <div id="results"></div>
+
+                <br />
+                <a href="index.html"><button>Go Back</button></a>
+            </div>
+        </div>
+
+        <script>
+            const resultsDiv = document.getElementById("results");
+            const results = JSON.parse(localStorage.getItem("results"));
+
+            if (!results || results.length === 0) {
+                resultsDiv.innerHTML = "<p>No recommendations found.</p>";
+            } else {
+                results.forEach((item) => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    card.innerHTML = `
+                    <h3>${item.product}</h3>
+                    <p><strong>Brand:</strong> ${item.brand}</p>
+                    <p><strong>Gender:</strong> ${item.gender}</p>
+                    <p><strong>Price:</strong> £${item.price}</p>
+                    <p><strong>Country:</strong> ${item.country}</p>
+                    <p><strong>Category:</strong> ${item.category}</p>
+                    <p><strong>Match Score:</strong> ${item.score}</p>
+                    <button onclick="goToMap('${item.product}')">Buy Here</button>
+                    `;
+
+                    resultsDiv.appendChild(card);
+                });
+            }
+
+            function goToMap(productName) {
+                localStorage.setItem("selectedProduct", productName);
+                window.location.href = "map.html";
+            }
+        </script>
+    </body>
+</html>

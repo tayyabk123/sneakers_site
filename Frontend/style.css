@@ -228,3 +228,22 @@ select:focus {
     font-weight: 600;
     padding: 12px;
 }
+
+.results {
+    margin-top: 48px;
+}
+
+.card {
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    background-color: #0B0F1A;
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 25px;
+}
