@@ -26,18 +26,23 @@
                 <h1>Welcome Back</h1>
                 <p>Please log in to continue</p>
 
-            <form>
-                <label>Username</label>
-                <input type="text" placeholder="Enter username">
-
-                <label>Password</label>
-                <input type="password" placeholder="Enter password">
-
-                <button type="submit">Login</button>
-                <p>Don't have an account?</p>
-                <a class="back-button" href="register.html">Register</a>
-            </form>
-            </div>
+                <form onsubmit="event.preventDefault(); login();">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter username">
+                
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password">
+                
+                    <button type="submit">Login</button>
+                
+                    <p id="error"></p>
+                
+                    <p>Don't have an account?</p>
+                    <a class="back-button" href="register.html">Register</a>
+                </form>
+                
+           </div>
         </div>
+        <script src = "login.js"></script>
     </body>
 </html>
