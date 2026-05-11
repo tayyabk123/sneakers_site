@@ -3,9 +3,11 @@ from flask_bcrypt import Bcrypt
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from recommender import recommend_products
+from flask import session
 
 # create Flask app
 app = Flask(__name__)
+app.secret_key = "secretkeysdjfgbkwjdgbjkl"  
 # set up bcrypt for password hashing
 bcrypt = Bcrypt(app)
 
@@ -76,9 +78,16 @@ def login():
     conn.close()
 
     if user and bcrypt.check_password_hash(user[3], password):
+        session["user"] = user[1]  # username
         return jsonify({"message": "Login successful"}), 200
 
     return jsonify({"error": "Invalid username or password"}), 401
+
+# route that handles user logout
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.pop("user", None)
+    return jsonify({"message": "Logged out"})
 
 # run the app
 if __name__ == "__main__":

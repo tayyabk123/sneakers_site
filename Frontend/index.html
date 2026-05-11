@@ -6,27 +6,65 @@
         <title>Streetwear Recommendation Site</title>
         <link rel="stylesheet" href="style.css" />
     </head>
-    <body>
+    <body id="home">
        <nav class="navbar">
             <div class="logo">
-                <img src="tshirt.png" alt="T-shirt icon">
                 <span>Streetwear Recommender</span>
-                <div class="shirt-attribution"><a href="https://www.flaticon.com/free-icons/garment" title="garment icons">Icons by Freepik</a></div>
             </div>
             <div class="links">
                 <a href="index.html" class="active">Home</a>
                 <a href="recommender.html">Recommender</a>
                 <a href="about.html" >About Us</a>
                 <a href="privacy.html">Privacy Policy</a>
-                <a href="login.html">Login</a>
-                <a href="register.html">Register</a>
+                <a href="login.html" id="login-link">Login</a>
+                <a href="register.html" id="register-link">Register</a>
+                <a id="logout-button" style="display:none;">Logout</a>
             </div>
         </nav>
 
-        <div class="page" id="home">
-            <h1>Find The Perfect Streetwear For You</h1>
-            <a href="recommender.html"><button>Get Started</button></a>
+        <div id="welcome-page">
+            <div id="get-started-section">
+                <h2 id="welcome-text">STYLE STARTS HERE</h2>
+                <h1>Find Your Perfect Streetwear</h1>
+                <p>Get personalized outfit recommendations based on your style, preferences and favorite brands.</p>
+                <a href="recommender.html">
+                    <button>Get Started →</button>
+                </a>
+            </div>
+
+            <div id="clothes-background">
+                <img id="clothes-pic"src="images/image1.png" alt="">
+            </div>
         </div>
+        <div class="features">
+            <div class="feature">
+                <div>
+                    <img class="icon" src="images/hanger.png" alt="">
+                </div>
+                <div class="text">
+                    <h3>Personalised Picks</h3>
+                    <p>Outfits tailored to your unique style and vibe.</p>
+                    <a href="https://www.flaticon.com/free-icons/hanger" title="hanger icons">Hanger icons created by Uniconlabs - Flaticon</a>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div><img class="icon" src="images/placeholder.png" alt=""></div>
+                <div class="text">
+                    <h3>Top Brands</h3>
+                    <p>Discover looks from the best streetwear brands.</p>
+                    <a href="https://www.flaticon.com/free-icons/location" title="location icons">Location icons created by Alfredo Hernandez - Flaticon</a>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div><img class="icon" src="images/star.png" alt=""></div>
+                <div class="text">
+                    <h3>Trend Focused</h3>
+                    <p>Stay updated with the latest streetwear.</p>
+                    <a href="https://www.flaticon.com/free-icons/star" title="star icons">Star icons created by Freepik - Flaticon</a>
+                </div>
+            </div>
         <script src="script.js"></script> 
     </body>
 </html>

@@ -6,9 +6,6 @@ df = pd.read_csv("data/streetwear.csv")
 # makes the column names easier to work with by converting to lowercase
 df.columns = [col.strip().lower() for col in df.columns]
 
-# Print columns to check them
-print("Dataset columns:", df.columns.tolist())
-
 # fill in the missing values
 for col in df.columns:
     df[col] = df[col].fillna("")
@@ -20,17 +17,17 @@ if "unit price ($)" in df.columns:
 # score based on how well the product matches the users budget
 def budget_match(user_budget, price):
     if user_budget == "under_100" and price < 100:
-        return 3
+        return 2
     if user_budget == "100_200" and 100 <= price <= 200:
-        return 3
+        return 2
     if user_budget == "200_plus" and price > 200:
-        return 3
+        return 2
     return 0
 
 # output depends on product chosen by user
 def product_type_match(user_product_type, product_type):
     if str(user_product_type).lower() == str(product_type).lower():
-        return 3
+        return 2
     return 0
 
 def category_match(user_category, product_category):
@@ -66,7 +63,6 @@ def calculate_score(row, preferences):
 def recommend_products(preferences, top_n=3):
     working_df = df.copy()
 
-    print("Rows before scoring:", len(working_df))
 
     # adding a score to each row
     working_df["score"] = working_df.apply(
@@ -83,7 +79,7 @@ def recommend_products(preferences, top_n=3):
 
     for _, row in results.iterrows():
         output.append({
-            "product": row.get("product type", "Unknown Product"),
+            "product": row.get("product name", "Unknown Product"),
             "product_type": row.get("product type", ""),
             "brand": row.get("brand", ""),
             "gender": row.get("gender", ""),

@@ -5,8 +5,12 @@
 body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #0B0F1A;
+    background-color: #ffffff;
     color: #ffffff;
+}
+
+#home::-webkit-scrollbar {
+    display: none;
 }
 
 .navbar {
@@ -14,10 +18,10 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    background: #121826;
+    background: #ffffff;
     padding: 15px 20px;
     z-index: 100;
-    border-bottom: 1px solid #151c25;
+    border-bottom: 1px solid #adadad;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -28,27 +32,7 @@ body {
     align-items: center;
     font-weight: 500;
     font-size: 18px;
-    color: #ffffff;
-}
-
-.logo img {
-    height: 32px;
-    width: 32px;
-    filter: brightness(0) invert(1);
-}
-
-.shirt-attribution {
-    color: #8f929b;
-    margin-left: 9px;
-}
-
-.shirt-attribution a {
-    color: #00E5FF;
-    text-decoration: none;
-}
-
-.shirt-attribution a:hover {
-    text-decoration: underline;
+    color: #000000;
 }
 
 .links {
@@ -57,7 +41,7 @@ body {
 }
 
 .navbar a {
-    color: #8B92AC;
+    color: #000000;
     text-decoration: none;
     padding: 10px 0;
     font-weight: 500;
@@ -65,7 +49,7 @@ body {
 }
 
 .navbar a.active {
-    color: #ffffff;
+    color: #4d4d4d;
     border-bottom: 2px solid #00e5ff;
 }
 
@@ -80,31 +64,97 @@ body {
     margin: 0 auto;
 }
 
-#home {
+.features {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px 40px;
+    background-color: #ffffff;
+    flex-wrap: wrap;
+}
+
+
+.feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1 1 300px;
+}
+
+.icon {
+    margin-top: 10px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0; 
+    display: flex;
     align-items: center;
-    text-align: center;
-    padding: 90px 24px 60px;
+    justify-content: center;
+}
+.feature .text h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000000;
 }
 
-#home h1 {
-    max-width: 900px;
-    font-size: 50px;
+.feature .text p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #505050;
+}
+
+.feature .text a{
+    font-size: 9px;
+    text-decoration: none;
+    color: #505050;
+}
+
+#welcome-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 60px;
+    background-color: #070B11;
+    color: white;
+}
+
+#get-started-section {
+    flex: 0.9;
+    max-width: 540px;
+}
+
+#clothes-background {
+    flex: 1.1;
+    background-color: rgb(224, 224, 224);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#clothes-pic{
+    width: 50%;
+    padding-top: 75px;
+}
+
+#welcome-page h1 {
+    font-size: 64px;
     line-height: 1.05;
-    margin-bottom: 42px;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+#welcome-page h2 {
+    color: #b6b6b6;
 }
 
-#home a {
-    display: block;
-    width: 100%;
-    max-width: 420px;
+#welcome-page p {
+    font-size: 16px;
+    color: #aaa;
+    margin-bottom: 32px;
 }
 
-#home a button {
-    width: 100%;
-    padding: 24px 0;
+#welcome-page a {
+    display: inline-block;
+    width: auto;
 }
 
 h1 {
@@ -114,10 +164,9 @@ h1 {
 }
 
 button {
-    width: 100%;
-    padding: 16px 20px;
+    padding: 16px 32px;
     border: none;
-    border-radius: 10px;
+    border-radius: 6px;
     background: #00E5FF;
     color: #0B0F1A;
     cursor: pointer;
@@ -128,7 +177,7 @@ button {
 }
 
 button:hover {
-    background: #0059ff;
+    background: #00e5ff63;
     color: #ffffff;
 }
 
@@ -138,8 +187,8 @@ button:hover {
     max-width: 900px;
     margin: 0 auto;
     padding: 60px 50px;
-    background: #121826;
-    border-radius: 16px;
+    background: #070B11;
+    border-radius: 8px;
     border: 1px solid #151c25;
 }
 
@@ -159,7 +208,7 @@ input {
     width: 100%;
     padding: 14px 16px;
     border: 1px solid #1f2937;
-    background-color: #0B0F1A;
+    background-color: #1f2124;
     color: #ffffff;
     border-radius: 10px;
     font-size: 15px;
@@ -173,7 +222,7 @@ input:focus {
 }
 
 input::placeholder {
-    color: #b5c5ff;
+    color: white;
 }
 
 .back-button {
@@ -206,7 +255,7 @@ select {
     width: 100%;
     padding: 14px 16px;
     border: 1px solid #1f2937;
-    background-color: #0B0F1A;
+    background-color: #1f2124;
     color: #ffffff;
     border-radius: 10px;
     font-size: 15px;
@@ -238,7 +287,7 @@ select:focus {
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 20px;
-    background-color: #0B0F1A;
+    background-color: #1f2124;
 }
 
 .card h3 {

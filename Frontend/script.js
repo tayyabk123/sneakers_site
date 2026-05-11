@@ -1,56 +1,80 @@
+const user = localStorage.getItem("user");
+
 const form = document.getElementById("recommendation-form");
 const loadingText = document.getElementById("loading");
 const errorText = document.getElementById("error");
+const logoutBtn = document.getElementById("logout-button");
 
-form.addEventListener("submit", async function (event) {
-  event.preventDefault();
+if (form) {
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-  // shows the loading text and hises the error text
-  loadingText.classList.remove("hidden");
-  errorText.classList.add("hidden");
-  errorText.textContent = "";
+    loadingText.classList.remove("hidden");
+    errorText.classList.add("hidden");
 
-  // collect the data from form
-  const formData = {
-    brand: document.getElementById("brand").value,
-    budget: document.getElementById("budget").value,
-    gender: document.getElementById("gender").value,
-    category: document.getElementById("category").value,
-    product_type: document.getElementById("product-type") 
-      ? document.getElementById("product-type").value 
-      : ""
-  };
+    const formData = {
+      brand: document.getElementById("brand").value,
+      budget: document.getElementById("budget").value,
+      gender: document.getElementById("gender").value,
+      category: document.getElementById("category").value,
+      product_type: document.getElementById("product-type")
+        ? document.getElementById("product-type").value
+        : ""
+    };
 
-  try {
-    const response = await fetch("http://127.0.0.1:5000/recommend", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    });
+    try {
+      const response = await fetch("http://127.0.0.1:5000/recommend", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    // hides loading text
-    loadingText.classList.add("hidden");
+      loadingText.classList.add("hidden");
 
-    // backend messages like nothing found
-    if (data.message) {
-      localStorage.setItem("message", data.message);
+      const results = data.results || data;
+      localStorage.setItem("results", JSON.stringify(results));
+
+      window.location.href = "results.html";
+
+    } catch (error) {
+      loadingText.classList.add("hidden");
+      errorText.classList.remove("hidden");
+      errorText.textContent = "Error connecting to server.";
+    }
+  });
+}
+
+// NAVBAR LOGIC
+document.addEventListener("DOMContentLoaded", () => {
+  const loginLink = document.getElementById("login-link");
+  const registerLink = document.getElementById("register-link");
+  const welcomeText = document.getElementById("welcome-text");
+
+  if (user) {
+    if (loginLink) loginLink.style.display = "none";
+    if (registerLink) registerLink.style.display = "none";
+
+    if (welcomeText) {
+      welcomeText.style.display = "inline";
+      welcomeText.textContent = `Welcome back, ${user}`;
     }
 
-    // properyly save results
-    const results = data.results || data;
-    localStorage.setItem("results", JSON.stringify(results));
+    if (logoutBtn) {
+      logoutBtn.style.display = "inline";
+      logoutBtn.style.cursor = "pointer";
 
-    // goes to results page
-    window.location.href = "results.html";
+      logoutBtn.addEventListener("click", async () => {
+        await fetch("http://127.0.0.1:5000/logout", {
+          method: "POST",
+        });
 
-  } catch (error) {
-    loadingText.classList.add("hidden");
-    errorText.classList.remove("hidden");
-    errorText.textContent = "Error connecting to server.";
-    console.error(error);
+        localStorage.removeItem("user");
+        window.location.reload();
+      });
+    }
   }
 });

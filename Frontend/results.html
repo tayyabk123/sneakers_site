@@ -9,17 +9,16 @@
     <body>
        <nav class="navbar">
             <div class="logo">
-                <img src="tshirt.png" alt="T-shirt icon">
                 <span>Streetwear Recommender</span>
-                <div class="shirt-attribution"><a href="https://www.flaticon.com/free-icons/garment" title="garment icons">Icons by Freepik</a></div>
             </div>
             <div class="links">
                 <a href="index.html">Home</a>
                 <a href="recommender.html">Recommender</a>
                 <a href="about.html">About Us</a>
                 <a href="privacy.html">Privacy Policy</a>
-                <a href="login.html">Login</a>
-                <a href="register.html">Register</a>
+                <a href="login.html" id="login-link">Login</a>
+                <a href="register.html" id="register-link">Register</a>
+                <a id="logout-button" style="display:none;">Logout</a>
             </div>
         </nav>
         <div class="page">
@@ -32,7 +31,7 @@
                 <a href="index.html"><button>Go Back</button></a>
             </div>
         </div>
-
+        <script src="script.js"></script>
         <script>
             const resultsDiv = document.getElementById("results");
             const results = JSON.parse(localStorage.getItem("results"));
